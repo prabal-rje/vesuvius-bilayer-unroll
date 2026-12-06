@@ -1,0 +1,61 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vesuvius-bilayer-unroll"
+version = "0.1.0"
+description = "Pure-CT multiscale Joint Bilayer HMM unroller (L2 -> L1 -> L0) producing non-crossing VC3D .tifxyz papyrus meshes without surface-prediction models."
+readme = "README.md"
+license = {text = "MIT"}
+authors = [{name = "Prabal Gupta"}]
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.12",
+    "torch>=2.2",
+]
+keywords = ["vesuvius-challenge", "virtual-unwrapping", "hmm", "tifxyz", "papyrus"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Image Processing",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "hypothesis>=6.100",
+    "ruff>=0.6",
+    "pyright>=1.1.380",
+]
+
+[project.urls]
+Homepage = "https://github.com/prabal-rje/vesuvius-bilayer-unroll"
+Repository = "https://github.com/prabal-rje/vesuvius-bilayer-unroll"
+Issues = "https://github.com/prabal-rje/vesuvius-bilayer-unroll/issues"
+
+[project.scripts]
+vesuvius-bilayer-unroll = "vesuvius_bilayer.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["src", "scripts", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "C901", "B", "UP", "S110", "S112"]
+ignore = ["B008"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 8
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["src", "tests"]
+addopts = "-q --doctest-modules"
